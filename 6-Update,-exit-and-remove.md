@@ -74,8 +74,13 @@ To make the update happen i need to declare some variables in this function. Thi
   const circle = svg.selectAll('circle');
 ```
 ### Update
-Next i needed to adjust the values according to the new data that's being passed in. First i remove 
+Next i needed to adjust the values according to the new data that's being passed in. First i set the radius of each circle to 0, this is just for animation purposes. Next i remove the circles i dont have in my data anymore with the exit method. Then i set a timeout, just so the animation can transition smoothly. I then update the data with the new longitude and latitude and i set the radius to the new values of my data. 
 ```javascript
+circle
+    .transition()
+    .duration(500)
+    .attr('r', 0);
+
 circle
     .data(data)
     .exit()
@@ -94,4 +99,3 @@ circle
     .style('fill', d => color(d.values.length));
     }, 500);
 ```
-## Exit & remove
