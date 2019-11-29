@@ -116,3 +116,86 @@ async function runQuery(url, query){
   })
 }
 ```
+
+## Making the map
+Making the map was actually much simpler than i first thought it would be. I needed a technique named GeoJson, which contained the data for a world map. Then i needed to read that file and append paths to it. I do that with 
+```
+.data().enter().append('path')
+```
+D3 automatically uses the projection to make it actually look like a map, that's why i make the variable pathGenerator. It's built in D3 itself. Once again i couldn't have done this without my teachers example and with the work of my group, which made it much simpler.
+```javascript
+export function getMap(svg, projection) {
+  const pathGenerator = geoPath().projection(projection);
+  setup(svg, pathGenerator);
+  d3.json('https://enjalot.github.io/wwsd/data/world/world-110m.geojson').then(data => {
+    svg
+    	.append('g')
+      .selectAll('path')
+      .data(data.features)
+      .enter()
+      .append('path')
+      .attr('class', 'country')
+      .attr('d', pathGenerator);
+  });
+}
+
+function setup(svg, pathGenerator) {
+  svg
+    .append('path')
+    .attr('class', 'sphere')
+    .attr('d', pathGenerator({ type: 'Sphere' }));
+}
+
+```
+
+## Plotting the cords
+Because i already declared the projection i could just use it to plot a latitude and longitude on the map. Let's ignore the maxValue and minValue for a bit and look closer at some other code.
+```javascript
+function plotLatLong(data) {
+  console.log(data);
+  const maxValue = d3.max(data, function(d) {
+    return d.values.length;
+  });
+  const minValue = d3.min(data, function(d) {
+    return d.values.length;
+  });
+  const color = d3
+    .scaleLinear()
+    .domain([0, maxValue])
+    .range(['#5BECFE', '#0481ff', '#005ab4']);
+  const size = d3
+    .scaleSqrt()
+    .domain([0, maxValue])
+    .range([1, 25]);
+  svg
+    .selectAll('.sphere')
+    .data(data)
+    .enter()
+    .append('circle')
+    .attr('cx', d => projection([d.long, d.lat])[0])
+    .attr('cy', d => projection([d.long, d.lat])[1])
+    .attr('r', d => size(d.values.length))
+    .style('fill', d => color(d.values.length));
+
+  hover(svg.selectAll('circle'), data, size);
+  addLegend(data, size, maxValue, minValue);
+}
+```
+
+Because i got the data from earlier in my application i could just pass it in as a parameter. First i select the map itself (not the countries). Then i enter in the data and append a circle for each parent node. As an attribute a circle can get multiple things:
+1. Cx value, which are the cords on the x axis
+2. Cy value, which are the cords on the y axis
+3. And a r value, which is the radius of the circle.
+
+I then use the projection to plot the lat and long. The size i determine with how many values a country has. The more values it has, the bigger it gets. The same happens with color.
+```javascript
+svg
+    .selectAll('.sphere')
+    .data(data)
+    .enter()
+    .append('circle')
+    .attr('cx', d => projection([d.long, d.lat])[0])
+    .attr('cy', d => projection([d.long, d.lat])[1])
+    .attr('r', d => size(d.values.length))
+    .style('fill', d => color(d.values.length));
+```
