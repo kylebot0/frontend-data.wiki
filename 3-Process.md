@@ -7,7 +7,9 @@ For more information on D3, visit [4 D3](https://github.com/kylebot0/frontend-da
 
 ## Concept 
 To view the concept and it's different versions [check here](https://github.com/kylebot0/frontend-data/wiki/2-Concept)
+
 ## Data cleaning
-After we chose what kinda data we were gonna use, i saw that i didn't need a lot of data cleaning. So i had to do an exercise that cleaned some of the data up. More on that you can find on: [4 Exercises](https://github.com/kylebot0/frontend-data/wiki/4-Exercises). 
+After we chose what kinda data we were gonna use, i saw that i didn't need a lot of data cleaning. So i had to do an exercise that cleaned some of the data up. More on that you can find on another repo: [4 Exercises](https://github.com/kylebot0/functional-programming/wiki/4-Exercises). 
 
 ## Visualisation
+First before i wanted to 
